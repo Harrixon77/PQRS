@@ -7,10 +7,10 @@ import  pqrs from '../../modules/pqrs/pqrs.routes.js';
 import { authMiddleware } from '../../middlewares/auth.middleware.js';
 import categoryRoutes from "../../modules/category/category.routes.js";
 import responseRoutes from "../../modules/response/response.routes.js";
-
+import { crearPqrsLugar } from "../../modules/pqrs/pqrs-lugar.controller.js";
 
 const router = Router();
-
+router.post("/pqrs/lugares", crearPqrsLugar);
 router.use('/auth', authRouter);
 router.use('/users', usersRouter);
 router.use('/pqrs',authMiddleware, pqrs);
